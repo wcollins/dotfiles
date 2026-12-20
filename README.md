@@ -91,8 +91,11 @@ use exact Rex labels. Nested tmux and other terminals use tmux. Rex app
 selection requires a connected client accepting actions. In the Rex app,
 open Settings (`Cmd+,`) > General > Client Info > Remote Control.
 With that permission off, use the session picker. A newly
-created session remains available even when selection fails. Neovim
-`Ctrl+Shift+h/j/k/l` moves between windows first, then Rex panes at the edge.
+created session remains available even when selection fails.
+
+`Ctrl+Shift+h/l` focuses the left or right Rex pane without a prefix.
+Rex handles these keys before Neovim or nested tmux. In Neovim,
+`Ctrl+Shift+j/k` moves between windows first, then Rex panes at the edge.
 
 To revert, use Ghostty and tmux. After saving work, run `rex server uninstall`
 on Debian and `stow -D --no-folding rex` in `~/dotfiles` on each host.

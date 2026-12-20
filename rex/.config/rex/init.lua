@@ -30,7 +30,10 @@ rex.action({
 })
 prefix("a", "dotfiles_appearance")
 
--- Keep unprefixed Ctrl+Shift keys available to Neovim and tmux.
+-- Match Ghostty's horizontal pane shortcuts.
+rex.bind("ctrl+shift+h", "pane.focus", { direction = "left", wrap = false })
+rex.bind("ctrl+shift+l", "pane.focus", { direction = "right", wrap = false })
+
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
   prefix(key, "pane.focus", { direction = direction, wrap = false })
   prefix("shift+" .. key, "pane.resize", {
