@@ -9,9 +9,9 @@ macOS and Debian dotfiles managed with [GNU Stow](https://www.gnu.org/software/s
 ## Setup
 
 ```bash
-./setup.sh                       # macOS: symlink packages (auto-detected)
+./setup.sh                       # macOS: install Rex and symlink packages
 ./setup.sh --profile desktop     # Debian daily-driver: CLI + Ghostty + fonts
-./setup.sh --profile server      # Debian headless / CLI-only (default on Linux)
+./setup.sh --profile server      # Debian headless with personal Rex server (Linux default)
 ./setup.sh --profile wsl         # Windows Subsystem for Linux
 ./setup.sh --dry-run             # preview without changes (any profile)
 ```
@@ -33,6 +33,7 @@ brew bundle install --file=~/dotfiles/brew/Brewfile
 | `ghostty` | `~/.config/ghostty/` | Ghostty terminal (Everforest Dark Hard, cursor smear shader); stowed on `desktop` profile only on Linux |
 | `git` | `~/.gitconfig`, `~/.gitignore_global`, `~/.gitmessage` | Git config with SSH signing, diff-so-fancy (identity via `scripts/git-setup.sh`) |
 | `nvim` | `~/.config/nvim/` | Neovim with lazy.nvim plugin manager |
+| `rex` | `~/.config/rex/` | Shared Lua config for macOS and Debian server. `scripts/setup-rex.sh` installs the Homebrew cask or stable vendor apt package, validates before Stow, and enables the personal systemd socket and lingering on Debian. Test with `bash scripts/test-rex.sh`. |
 | `secrets` | `~/.local/bin/secrets` | 1Password CLI secrets loader (`secrets --load`, `--show`) |
 | `starship` | `~/.config/starship.toml` | Starship prompt (Everforest palette) |
 | `tmux` | `~/.config/tmux/` | Tmux with TPM, vim-tmux-navigator, tmux-yank, prefix `C-a` |

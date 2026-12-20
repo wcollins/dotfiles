@@ -13,7 +13,7 @@
 
 > macOS and Debian dotfiles managed with GNU Stow. Everforest theme everywhere.
 
-Ghostty + Neovim + Tmux + Zsh + Starship — consistent Everforest Dark palette across everything.
+Rex on macOS and headless Debian, with Neovim, Zsh, and Starship. Ghostty and tmux remain available.
 
 ## Quick Start
 
@@ -27,7 +27,7 @@ Requires [Homebrew](https://brew.sh) (`brew install stow`).
 git clone https://github.com/wcollins/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 
-./setup.sh                            # symlink packages into ~
+./setup.sh                            # install Rex and symlink packages into ~
 ./setup.sh --dry-run                  # preview first
 
 brew bundle install --file=brew/Brewfile  # install CLI tools, fonts, Ghostty
@@ -43,7 +43,7 @@ cd ~/dotfiles
 sudo apt install -y stow
 
 ./setup.sh --profile desktop          # daily-driver: GUI, Ghostty, Nerd Fonts
-./setup.sh --profile server           # headless / CLI-only (default if --profile omitted)
+./setup.sh --profile server           # headless with personal Rex server (Linux default)
 ./setup.sh --profile wsl              # Windows Subsystem for Linux
 ./setup.sh --profile desktop --dry-run  # preview first
 ```
@@ -53,6 +53,51 @@ sudo apt install -y stow
 
 > [!TIP]
 > On Linux, setup offers to make zsh your default login shell (`Make zsh your default shell? [Y/n]`, default Yes). Installing the `zsh` package doesn't change your login shell on its own, so accept this to have the config load on a fresh box — then log out and back in. It's idempotent and skipped under `--dry-run` or non-interactive runs.
+
+## Rex
+
+On macOS 15 or later, setup installs the stable `rex-app` Homebrew cask.
+After installing the Brewfile, open Rex and press `Ctrl+a`, then `a` in a local
+session to apply the font, cursor, copy-on-selection, and Ghostty Everforest
+Dark Hard palette. The action expects Ghostty in `/Applications`. Setup
+leaves macOS file associations and Rex Remote Control permissions alone.
+
+On headless Debian, run setup as your development user in a systemd login
+session. Setup uses [Superlogical's stable apt repository](https://www.superlogical.com/rex/docs/linux/installation)
+for new installs and refuses Debian's unrelated Perl `rex` package. Existing
+Superlogical installs retain their channel; setup warns if it cannot confirm
+stable. `rex server install`
+enables the personal socket and account lingering, so user services can run
+after logout. No TCP listener is added. Desktop and WSL skip Rex.
+
+Both profiles link `~/.config/rex/init.lua`. Move an existing unmanaged file
+aside first. Check changes with `rex config check` and `rex config reload`.
+On the Mac, test `rex -S ssh://user@host ls`, then add `ssh://user@host`
+in Rex. Disconnect and reconnect to verify persistence. Try copying a line
+from a remote pane and pasting locally.
+
+| After `Ctrl+a` | Action |
+|---|---|
+| `Ctrl+j` | Session picker |
+| `v` / `s` | Split right / down |
+| `h/j/k/l` or shifted variants | Focus or resize a pane |
+| `c`, `n`, `p` | New, next, or previous tab |
+| `z`, `[` | Zoom or enter copy mode (`v` to select, `y` to copy) |
+| `Ctrl+a` | Forward the prefix to nested tmux |
+
+In a new Zsh shell, `tl` lists sessions, `tn name` creates, `ta name`
+selects, `ts name` selects or creates, and `tk name` kills. Native Rex panes
+use exact Rex labels. Nested tmux and other terminals use tmux. Rex app
+selection requires a connected client accepting actions. In the Rex app,
+open Settings (`Cmd+,`) > General > Client Info > Remote Control.
+With that permission off, use the session picker. A newly
+created session remains available even when selection fails. Neovim
+`Ctrl+Shift+h/j/k/l` moves between windows first, then Rex panes at the edge.
+
+To revert, use Ghostty and tmux. After saving work, run `rex server uninstall`
+on Debian and `stow -D --no-folding rex` in `~/dotfiles` on each host.
+Review account lingering separately before disabling it, since other services
+may depend on it. Rerunning setup reinstates Rex.
 
 ## What's Inside
 
@@ -64,6 +109,7 @@ Each directory is a [GNU Stow](https://www.gnu.org/software/stow/) package — f
 | `ghostty` | Ghostty terminal — Everforest Dark Hard, JetBrains Mono Nerd Font, cursor smear shader |
 | `git` | Git config with SSH commit signing, diff-so-fancy, aliases |
 | `nvim` | Neovim with lazy.nvim |
+| `rex` | Shared Rex shortcuts and Mac appearance action |
 | `secrets` | 1Password CLI secrets loader (configurable vault/item) |
 | `starship` | Starship prompt with Everforest palette |
 | `tmux` | Tmux (prefix `C-a`), vim-tmux-navigator, tmux-yank, TPM |

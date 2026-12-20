@@ -50,4 +50,5 @@ cask "font-jetbrains-mono-nerd-font"
 cask "font-symbols-only-nerd-font"
 
 # Terminal
+cask "rex-app"
 cask "ghostty"
