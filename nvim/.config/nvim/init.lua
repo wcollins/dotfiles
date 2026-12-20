@@ -42,6 +42,22 @@ vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus right" })
 vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus down" })
 vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus up" })
 
+local native_rex = vim.env.REX_BLOCK and not vim.env.TMUX
+if native_rex then
+  for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+    vim.keymap.set("n", "<C-S-" .. key .. ">", function()
+      local current = vim.api.nvim_get_current_win()
+      vim.cmd.wincmd(key)
+      if vim.api.nvim_get_current_win() == current then
+        local result = vim.system({ "rex", "focus", direction }, { text = true }):wait(1500)
+        if result.code ~= 0 then
+          vim.notify(result.stderr or "Rex focus failed", vim.log.levels.WARN)
+        end
+      end
+    end, { desc = "Focus window or Rex pane " .. direction })
+  end
+end
+
 -- Word wrap for prose filetypes
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("prose-wrap", { clear = true }),
@@ -263,6 +279,7 @@ require("lazy").setup({
   -- Tmux navigation (Ctrl+Shift+h/j/k/l)
   {
     "christoomey/vim-tmux-navigator",
+    enabled = not native_rex,
     keys = {
       { "<C-S-h>", "<cmd>TmuxNavigateLeft<cr>" },
       { "<C-S-j>", "<cmd>TmuxNavigateDown<cr>" },
