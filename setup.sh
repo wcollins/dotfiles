@@ -36,9 +36,9 @@ Options:
 
 Profiles:
   macos    Auto-detected on macOS (do not set manually)
-  server   Headless Linux — CLI tools only (default on Linux)
+  server   Headless Linux with personal Rex server (default on Linux)
   desktop  Linux with GUI — includes Ghostty config and fonts
-  wsl      Windows Subsystem for Linux — same as server
+  wsl      Windows Subsystem for Linux without Rex
 
 Examples:
   ./setup.sh                       # macOS (auto-detected)
@@ -72,7 +72,8 @@ run_cmd() {
 
 backup_conflict() {
   local path="$1"
-  local backup="${path}_$(date +%Y-%m-%d)_$(date +%s)"
+  local backup
+  backup="${path}_$(date +%Y-%m-%d)_$(date +%s)"
   if [[ "${DRY_RUN}" == "true" ]]; then
     info "[DRY RUN] Would backup $path to $backup"
   else
@@ -207,6 +208,17 @@ main() {
       run_cmd "mkdir -p '$dir'"
     fi
   done
+
+  if [[ "$PROFILE" == macos || "$PROFILE" == server ]]; then
+    if [[ "$DRY_RUN" == true ]]; then
+      info "[DRY RUN] Would install stable Rex and stow: rex ($PROFILE)"
+      if [[ "$PROFILE" == server ]]; then
+        info "[DRY RUN] Would enable personal Rex socket and account lingering"
+      fi
+    else
+      bash "$DOTFILES/scripts/setup-rex.sh" "$PROFILE"
+    fi
+  fi
 
   # Handle conflicts
   printf "\n[DOTFILES] Checking for stow conflicts...\n\n"
