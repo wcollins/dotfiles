@@ -3,6 +3,8 @@ local function prefix(key, action, args)
   rex.bind("ctrl+a>" .. key, action, args or {})
 end
 
+rex.bind("ctrl+shift+n", "session.switch")
+
 prefix("ctrl+a", "pane.send_key", { key = "ctrl+a" })
 prefix("ctrl+j", "session.switch")
 prefix("c", "client.tab.new")
