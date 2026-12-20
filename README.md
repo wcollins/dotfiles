@@ -93,7 +93,8 @@ open Settings (`Cmd+,`) > General > Client Info > Remote Control.
 With that permission off, use the session picker. A newly
 created session remains available even when selection fails.
 
-`Ctrl+Shift+h/l` focuses the left or right Rex pane without a prefix.
+`Ctrl+Shift+n` opens the session picker without a prefix. The `Ctrl+a Ctrl+j`
+shortcut still works. `Ctrl+Shift+h/l` focuses the left or right Rex pane.
 Rex handles these keys before Neovim or nested tmux. In Neovim,
 `Ctrl+Shift+j/k` moves between windows first, then Rex panes at the edge.
 
