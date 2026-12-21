@@ -152,6 +152,19 @@ to your local `~/.bashrc`. No machine-specific IP is stored in the repository.
 
 Run the helper checks with `bash scripts/test-hugo-lan.sh`.
 
+### Hugo Tailscale preview
+
+Run `hugo-ts` from a Hugo site directory with Hugo, the Tailscale CLI, and `jq`
+on your PATH. Zsh loads the helper automatically. In Bash, first run
+`source ~/dotfiles/shared/functions.sh`.
+
+The preview binds only to this machine's Tailscale IPv4 address. Open the
+printed `http://<MagicDNS-name>:1313/` URL on a device with tailnet access.
+If Tailscale reports no DNS name, the helper uses the IPv4 address instead.
+Drafts and future posts are visible. Press Ctrl-C to stop.
+
+Run `bash scripts/test-hugo-ts.sh` to check the helper.
+
 ### Initial configuration
 
 - Set your SSH signing key in `~/.gitconfig.local`
