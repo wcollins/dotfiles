@@ -103,6 +103,13 @@ on Debian and `stow -D --no-folding rex` in `~/dotfiles` on each host.
 Review account lingering separately before disabling it, since other services
 may depend on it. Rerunning setup reinstates Rex.
 
+## Markdown in Neovim
+
+Markdown opens as plain source. In normal mode, press `Space m p` to toggle
+a live preview on the right. The preview follows your cursor and updates
+as you type, before you save. Use `Space m r` to toggle inline rendering
+or `Space m b` to open the browser preview for images and Mermaid diagrams.
+
 ## What's Inside
 
 Each directory is a [GNU Stow](https://www.gnu.org/software/stow/) package — files mirror their target location under `$HOME`.
