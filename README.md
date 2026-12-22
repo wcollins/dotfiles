@@ -103,6 +103,13 @@ on Debian and `stow -D --no-folding rex` in `~/dotfiles` on each host.
 Review account lingering separately before disabling it, since other services
 may depend on it. Rerunning setup reinstates Rex.
 
+## Markdown in Neovim
+
+Markdown opens as plain source. In normal mode, press `Space m p` to toggle
+a live preview on the right. The preview follows your cursor and updates
+as you type, before you save. Use `Space m r` to toggle inline rendering
+or `Space m b` to open the browser preview for images and Mermaid diagrams.
+
 ## What's Inside
 
 Each directory is a [GNU Stow](https://www.gnu.org/software/stow/) package — files mirror their target location under `$HOME`.
@@ -129,41 +136,6 @@ Machine-specific config goes in these files (gitignored via `*.local`):
 | `~/.gitconfig.local` | Git settings (SSH signing key goes here) |
 
 ## Post-Install
-
-### Hugo LAN preview
-
-Run `hugo-lan` from a Hugo site directory. It prompts for this machine's LAN
-IPv4 address, then starts `hugo server -D` on that address at port 1313. Enter
-an address assigned to the hosting machine, not the device viewing the site.
-Open the printed URL from another device on your LAN. Drafts are included.
-Press Ctrl-C to stop; blank input or Ctrl-D cancels the prompt.
-
-Zsh loads the function automatically. To use it immediately in either Bash or
-Zsh, source the shared helpers:
-
-```bash
-source ~/dotfiles/shared/functions.sh
-cd ~/code/blog
-hugo-lan
-```
-
-To load it in every Bash session, add `source "$HOME/dotfiles/shared/functions.sh"`
-to your local `~/.bashrc`. No machine-specific IP is stored in the repository.
-
-Run the helper checks with `bash scripts/test-hugo-lan.sh`.
-
-### Hugo Tailscale preview
-
-Run `hugo-ts` from a Hugo site directory with Hugo, the Tailscale CLI, and `jq`
-on your PATH. Zsh loads the helper automatically. In Bash, first run
-`source ~/dotfiles/shared/functions.sh`.
-
-The preview binds only to this machine's Tailscale IPv4 address. Open the
-printed `http://<MagicDNS-name>:1313/` URL on a device with tailnet access.
-If Tailscale reports no DNS name, the helper uses the IPv4 address instead.
-Drafts and future posts are visible. Press Ctrl-C to stop.
-
-Run `bash scripts/test-hugo-ts.sh` to check the helper.
 
 ### Initial configuration
 
