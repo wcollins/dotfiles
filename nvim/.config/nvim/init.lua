@@ -243,12 +243,55 @@ require("lazy").setup({
     end,
   },
 
+  -- Keep Markdown source raw unless inline rendering is requested.
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    ft = "markdown",
+    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+    opts = {
+      enabled = false,
+      overrides = { preview = { enabled = true } },
+    },
+    keys = {
+      {
+        "<leader>mp",
+        function()
+          local md = require("render-markdown")
+          local source = vim.api.nvim_get_current_buf()
+          local inline = md.get(source)
+          local count = vim.fn.winnr("$")
+          md.preview()
+          if vim.fn.winnr("$") <= count then return end
+
+          local win = vim.fn.win_getid(vim.fn.winnr("l"))
+          vim.wo[win].number = false
+          local preview = vim.api.nvim_win_get_buf(win)
+          vim.keymap.set("n", "<leader>mp", "<cmd>close<CR>", { buffer = preview, desc = "Close preview" })
+          -- The plugin always enables inline rendering when the preview closes.
+          if not inline then
+            vim.api.nvim_create_autocmd("BufWipeout", {
+              buffer = preview,
+              once = true,
+              callback = function()
+                if vim.api.nvim_buf_is_loaded(source) then
+                  vim.api.nvim_buf_call(source, md.buf_disable)
+                end
+              end,
+            })
+          end
+        end,
+        ft = "markdown", desc = "[M]arkdown split [P]review",
+      },
+      { "<leader>mr", "<cmd>RenderMarkdown buf_toggle<CR>", ft = "markdown", desc = "[M]arkdown inline [R]endering" },
+    },
+  },
+
   -- Markdown preview (browser)
   {
     "iamcco/markdown-preview.nvim",
     ft = { "markdown" },
     build = "cd app && npx --yes yarn install",
-    keys = { { "<leader>mp", "<cmd>MarkdownPreviewToggle<CR>", desc = "[M]arkdown [P]review" } },
+    keys = { { "<leader>mb", "<cmd>MarkdownPreviewToggle<CR>", ft = "markdown", desc = "[M]arkdown [B]rowser preview" } },
   },
 
   -- File explorer
